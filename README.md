@@ -63,3 +63,9 @@ This is a compact UIKit architecture sample, not a production car marketplace. I
 - how coordinators keep navigation out of view controllers;
 - how repositories can isolate networking implementation details;
 - how legacy UIKit apps can still keep testable boundaries.
+
+## Author
+
+Dambert Muñoz
+
+Email: [dmsantillana2705@gmail.com](mailto:dmsantillana2705@gmail.com)
