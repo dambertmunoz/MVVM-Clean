@@ -28,15 +28,16 @@ class CarViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
-        viewModel?.service.list(completion: { result in
-            switch result {
-            case .failure(let error):
-                print(error)
-            case .success(let cars):
-                let carros = cars
-                print(cars)
+        viewModel?.listCars { [weak self] result in
+            DispatchQueue.main.async {
+                switch result {
+                case .failure(let error):
+                    self?.messageLabel.text = "Could not load cars: \(error)"
+                case .success(let cars):
+                    self?.messageLabel.text = "Loaded \(cars.count) cars"
+                }
             }
-        })
+        }
     }
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -66,25 +67,15 @@ class CarViewController: UIViewController {
         let titulo = "Success"
         let mensaje = "El Car se registró"
         let alert = UIAlertController(title: titulo, message:
-                                        mensaje, preferredStyle: .actionSheet)
+                                        mensaje, preferredStyle: .alert)
         alert.addAction(UIAlertAction(
-            title: "No",
+            title: "Cancel",
             style: .cancel,
-            handler: { _ in
-                print("\"No\" oprimido")
-            } ))
+            handler: nil))
         alert.addAction(UIAlertAction(
-            title: "Si!",
+            title: "OK",
             style: .default,
-            handler: { _ in
-                print("\"Si\" oprimido")
-            }))
-        alert.addAction(UIAlertAction(
-            title: "Si2!",
-            style: .default,
-            handler: { _ in
-                print("\"Si\" oprimido")
-            }))
+            handler: nil))
 
         self.present(alert, animated: true)
 
@@ -95,4 +86,3 @@ class CarViewController: UIViewController {
 
 
 }
-

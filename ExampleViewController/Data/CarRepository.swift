@@ -36,21 +36,15 @@ class CarRepository: CarRepositoryProtocol {
         let request = AF.request("https://demo0573232.mockable.io/cars")
 
         request.responseDecodable(of: [Car].self) { (response) in
+          if let error = response.error {
+              return completion(.failure(.requestFailed(error)))
+          }
           guard let cars = response.value else {
               return completion(.failure(.badDecodable))
           }
             completion(.success(cars))
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-//
-//            }
         }
-//        let cars: [Car] = loadJSONFrom("cars.json")
-//        return cars
 
     }
-
-    // 1. AF with parameters POST , GET
-    // 2. AF hacer la casuisticas del header con token. JWT
-
 
 }

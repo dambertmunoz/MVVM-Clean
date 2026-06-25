@@ -23,6 +23,10 @@ extension CarViewModel {
     func addNewCar(name: String, descr: String) {
         service.addCar(car: Car(name: name, des: descr))
     }
+
+    func listCars(completion: @escaping (Result<[Car], NetworkError>) -> Void) {
+        service.list(completion: completion)
+    }
 }
 
 extension CarViewModel {
